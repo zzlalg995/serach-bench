@@ -1,0 +1,9 @@
+{
+  "experiment_git_commit": "adbb23e15c3ac76931ac9e27caa408cd09fb5599",
+  "formal_execution_python": "3.10.11",
+  "terminal_environment_verified_python": "3.12.10",
+  "operating_system": "Microsoft Windows 11 家庭版 中文版",
+  "cpu": "AMD Ryzen 7 7840H with Radeon 780M Graphics",
+  "memory_gb": 15.2,
+  "note": "正式结果由自动化执行进程中的Python 3.10.11产生；终端环境另核验为3.12.10。重新运行结果时应记录新的实际解释器版本。"
+}

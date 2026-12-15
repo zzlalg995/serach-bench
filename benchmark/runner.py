@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import platform
 import statistics
 import subprocess
 import sys
@@ -176,6 +177,7 @@ def run_benchmark(
                 run_rows.append(
                     {
                         "git_commit": git_commit,
+                        "python_version": platform.python_version(),
                         "dataset_size": len(records),
                         "dataset_sha256": dataset_sha,
                         "workload_name": workload_name,
@@ -200,6 +202,7 @@ def run_benchmark(
 
     summary_fields = [
         "git_commit",
+        "python_version",
         "dataset_size",
         "dataset_sha256",
         "workload_name",

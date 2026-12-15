@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import platform
 from pathlib import Path
 from typing import Any
 
@@ -116,6 +117,7 @@ def run_formal_experiments(
         aggregate_fields,
     )
     manifest = {
+        "python_version": platform.python_version(),
         "dataset_sizes": sizes,
         "workloads": [str(path.relative_to(ROOT)) for path in workloads],
         "warmup": str(warmup.relative_to(ROOT)),
