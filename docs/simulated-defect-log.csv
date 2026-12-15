@@ -1,7 +1,0 @@
-defect_id,direction,counterpart_group,test_case,title,severity,response_status,owner,fix_commit,regression_result,closed_status
-SIM-OUT-001,outbound,模拟目标组1,TC-02,相同配置两次生成的数据哈希不一致,P0,接受,目标组负责人,SIM-A-FIX-01,重新生成两次哈希一致,已关闭
-SIM-OUT-002,outbound,模拟目标组2,TC-06,容量满时缓存淘汰顺序不符合LRU,P1,接受,目标组负责人,SIM-B-FIX-01,访问顺序测试和容量满测试通过,已关闭
-SIM-OUT-003,outbound,模拟目标组2,TC-10,切换数据规模后页面图表未更新,P1,接受,目标组负责人,SIM-B-FIX-02,切换三个规模后指标同步更新,已关闭
-SIM-IN-001,inbound,模拟测试组1,TC-13,提交01文件名和分工表与本版本不一致,P2,接受,马子昆,待修复,待回归,待修复
-SIM-IN-002,inbound,模拟测试组1,TC-13,README当前进度没有反映已经完成的功能,P2,接受,马子昆,待修复,待回归,待修复
-SIM-IN-003,inbound,模拟测试组2,TC-13,缺少教师对当前B级范围的真实确认记录,P1,接受,马子昆,待补充,待确认,待修复
