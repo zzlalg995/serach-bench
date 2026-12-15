@@ -41,5 +41,20 @@
     },
     "path": "workloads/mixed_hot.jsonl",
     "sha256": "f8fd44e4365432b8cb4105a643aa68b3a1ee8881229f60be8277fcc18ca0b2df"
+  },
+  "warmup": {
+    "query_count": 100,
+    "type_counts": {
+      "id_eq": 20,
+      "category_eq": 20,
+      "region_status": 20,
+      "score_range": 20,
+      "tag_prefix": 20
+    },
+    "unique_query_count": 25,
+    "repeated_occurrence_count": 75,
+    "max_occurrences_of_one_query": 4,
+    "path": "workloads/warmup.jsonl",
+    "sha256": "5a5052a93b671efdecb1e58e8b9ccdc8ec2448556f9c7f503f2c6ca8a7b950be"
   }
 }

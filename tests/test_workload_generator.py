@@ -109,6 +109,22 @@ class WorkloadGeneratorTests(unittest.TestCase):
                 elif query_type == "tag_prefix":
                     self.assertTrue(query["prefix"].startswith("tag_"))
 
+    def test_warmup_is_counted_and_disjoint_from_formal_workloads(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            manifest = generate_workloads(self.config, output_dir=temp_dir)
+            base = Path(temp_dir) / "workloads"
+            warmup = read_jsonl(base / "warmup.jsonl")
+            cold = read_jsonl(base / "cold_unique.jsonl")
+            mixed = read_jsonl(base / "mixed_hot.jsonl")
+
+            self.assertEqual(len(warmup), self.config["warmup_query_count"])
+            warmup_keys = {query_key(query) for query in warmup}
+            cold_keys = {query_key(query) for query in cold}
+            mixed_keys = {query_key(query) for query in mixed}
+            self.assertFalse(warmup_keys & cold_keys)
+            self.assertFalse(warmup_keys & mixed_keys)
+            self.assertEqual(manifest["warmup"]["query_count"], 100)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -64,7 +64,9 @@ class IndexedCacheEngineTests(unittest.TestCase):
         engine.build(self.records)
         query = {"type": "category_eq", "value": "c99"}
         self.assertEqual(engine.search(query), [])
+        self.assertFalse(engine.last_cache_hit())
         self.assertEqual(engine.search(query), [])
+        self.assertTrue(engine.last_cache_hit())
         stats = engine.cache_stats()
         self.assertEqual(stats["hits"], 1)
         self.assertEqual(stats["misses"], 1)

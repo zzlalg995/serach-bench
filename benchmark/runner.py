@@ -1,0 +1,286 @@
+"""Coordinate isolated benchmark workers and save raw plus aggregate results."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+from engine.data_io import load_records
+
+
+ROOT = Path(__file__).resolve().parents[1]
+NUMERIC_FIELDS = [
+    "qps",
+    "mean_ms",
+    "p95_ms",
+    "build_time_ms",
+    "tracemalloc_current_mb",
+    "tracemalloc_peak_mb",
+    "cache_hit_rate",
+    "cache_hits",
+    "cache_misses",
+    "cache_evictions",
+]
+
+
+def sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def current_git_commit() -> str:
+    completed = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    return completed.stdout.strip() if completed.returncode == 0 else "unknown"
+
+
+def _run_worker(command: list[str]) -> dict[str, Any]:
+    completed = subprocess.run(
+        command,
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if completed.returncode != 0:
+        raise RuntimeError(
+            f"worker 执行失败，返回码 {completed.returncode}\n"
+            f"stdout:\n{completed.stdout}\nstderr:\n{completed.stderr}"
+        )
+    return {}
+
+
+def _write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _aggregate(run_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for row in run_rows:
+        groups.setdefault((row["workload_name"], row["strategy"]), []).append(row)
+
+    output: list[dict[str, Any]] = []
+    for (workload_name, strategy), rows in groups.items():
+        aggregate: dict[str, Any] = {
+            "workload_name": workload_name,
+            "strategy": strategy,
+            "repeat_count": len(rows),
+        }
+        for field in NUMERIC_FIELDS:
+            values = [
+                float(row[field])
+                for row in rows
+                if row.get(field) not in {"", None}
+            ]
+            aggregate[field] = statistics.median(values) if values else ""
+        output.append(aggregate)
+    return output
+
+
+def run_benchmark(
+    *,
+    data_path: str | Path,
+    workload_paths: list[str | Path],
+    warmup_path: str | Path,
+    output_dir: str | Path,
+    strategies: list[str],
+    repeats: int,
+    cache_capacity: int,
+) -> dict[str, Any]:
+    if repeats <= 0:
+        raise ValueError("repeats 必须是正整数")
+    if cache_capacity < 0:
+        raise ValueError("cache_capacity 必须是非负整数")
+    data = Path(data_path).resolve()
+    warmup = Path(warmup_path).resolve()
+    output = Path(output_dir).resolve()
+    records = load_records(data)
+    dataset_sha = sha256_file(data)
+    git_commit = current_git_commit()
+
+    run_rows: list[dict[str, Any]] = []
+    for workload_arg in workload_paths:
+        workload = Path(workload_arg).resolve()
+        workload_name = workload.stem
+        workload_sha = sha256_file(workload)
+        for repeat in range(1, repeats + 1):
+            for strategy in strategies:
+                base = output / "raw" / workload_name / strategy
+                timing_json = base / f"run-{repeat:02d}-timing.json"
+                memory_json = base / f"run-{repeat:02d}-memory.json"
+                query_csv = base / f"run-{repeat:02d}-queries.csv"
+                common = [
+                    "--data",
+                    str(data),
+                    "--workload",
+                    str(workload),
+                    "--warmup",
+                    str(warmup),
+                    "--workload-name",
+                    workload_name,
+                    "--repeat",
+                    str(repeat),
+                    "--cache-capacity",
+                    str(cache_capacity),
+                    "--strategy",
+                    strategy,
+                ]
+                _run_worker(
+                    [
+                        sys.executable,
+                        "-m",
+                        "benchmark.worker",
+                        *common,
+                        "--mode",
+                        "timing",
+                        "--result",
+                        str(timing_json),
+                        "--query-output",
+                        str(query_csv),
+                    ]
+                )
+                _run_worker(
+                    [
+                        sys.executable,
+                        "-m",
+                        "benchmark.worker",
+                        *common,
+                        "--mode",
+                        "memory",
+                        "--result",
+                        str(memory_json),
+                    ]
+                )
+                timing = json.loads(timing_json.read_text(encoding="utf-8"))
+                memory = json.loads(memory_json.read_text(encoding="utf-8"))
+                cache_stats = timing.get("cache_stats") or {}
+                run_rows.append(
+                    {
+                        "git_commit": git_commit,
+                        "dataset_size": len(records),
+                        "dataset_sha256": dataset_sha,
+                        "workload_name": workload_name,
+                        "workload_sha256": workload_sha,
+                        "strategy": strategy,
+                        "cache_capacity": cache_capacity,
+                        "repeat_number": repeat,
+                        "query_count": timing["query_count"],
+                        "qps": timing["qps"],
+                        "mean_ms": timing["mean_ms"],
+                        "p95_ms": timing["p95_ms"],
+                        "build_time_ms": timing["build_time_ms"],
+                        "tracemalloc_current_mb": memory["tracemalloc_current_mb"],
+                        "tracemalloc_peak_mb": memory["tracemalloc_peak_mb"],
+                        "cache_hit_rate": timing.get("cache_hit_rate", ""),
+                        "cache_hits": cache_stats.get("hits", ""),
+                        "cache_misses": cache_stats.get("misses", ""),
+                        "cache_evictions": cache_stats.get("evictions", ""),
+                        "success": timing["success"] and memory["success"],
+                    }
+                )
+
+    summary_fields = [
+        "git_commit",
+        "dataset_size",
+        "dataset_sha256",
+        "workload_name",
+        "workload_sha256",
+        "strategy",
+        "cache_capacity",
+        "repeat_number",
+        "query_count",
+        "qps",
+        "mean_ms",
+        "p95_ms",
+        "build_time_ms",
+        "tracemalloc_current_mb",
+        "tracemalloc_peak_mb",
+        "cache_hit_rate",
+        "cache_hits",
+        "cache_misses",
+        "cache_evictions",
+        "success",
+    ]
+    _write_csv(output / "raw" / "runs.csv", run_rows, summary_fields)
+    aggregate_rows = _aggregate(run_rows)
+    aggregate_fields = [
+        "workload_name",
+        "strategy",
+        "repeat_count",
+        *NUMERIC_FIELDS,
+    ]
+    _write_csv(
+        output / "summary" / "aggregate.csv",
+        aggregate_rows,
+        aggregate_fields,
+    )
+    return {"run_count": len(run_rows), "aggregate": aggregate_rows}
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Run isolated timing and memory measurements."
+    )
+    parser.add_argument("--data", default=str(ROOT / "data" / "records.csv"))
+    parser.add_argument(
+        "--workloads",
+        nargs="+",
+        default=[
+            str(ROOT / "workloads" / "cold_unique.jsonl"),
+            str(ROOT / "workloads" / "mixed_hot.jsonl"),
+        ],
+    )
+    parser.add_argument(
+        "--warmup",
+        default=str(ROOT / "workloads" / "warmup.jsonl"),
+    )
+    parser.add_argument(
+        "--strategies",
+        nargs="+",
+        default=["baseline", "indexed", "indexed_cache"],
+    )
+    parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--cache-capacity", type=int, default=32)
+    parser.add_argument(
+        "--output-dir",
+        default=str(ROOT / "results" / "pilot"),
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    result = run_benchmark(
+        data_path=args.data,
+        workload_paths=args.workloads,
+        warmup_path=args.warmup,
+        output_dir=args.output_dir,
+        strategies=args.strategies,
+        repeats=args.repeats,
+        cache_capacity=args.cache_capacity,
+    )
+    print(f"run_count={result['run_count']}")
+    print(f"aggregate_groups={len(result['aggregate'])}")
+
+
+if __name__ == "__main__":
+    main()

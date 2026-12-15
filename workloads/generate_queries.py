@@ -29,8 +29,10 @@ WORKLOAD_CONFIG_FIELDS = {
     "queries_per_type",
     "hot_pool_size_per_type",
     "mixed_hot_ratio",
+    "warmup_query_count",
     "cold_unique_output",
     "mixed_hot_output",
+    "warmup_output",
     "workload_manifest_output",
 }
 
@@ -49,7 +51,11 @@ def validate_workload_config(config: dict[str, Any]) -> None:
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise ValueError("workload_seed 必须是整数")
 
-    for field in ("queries_per_type", "hot_pool_size_per_type"):
+    for field in (
+        "queries_per_type",
+        "hot_pool_size_per_type",
+        "warmup_query_count",
+    ):
         value = config[field]
         if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
             raise ValueError(f"{field} 必须是正整数")
@@ -210,6 +216,49 @@ def generate_mixed_hot(config: dict[str, Any]) -> list[dict[str, Any]]:
     return _assign_query_ids(queries)
 
 
+def generate_warmup(config: dict[str, Any]) -> list[dict[str, Any]]:
+    """Generate valid no-match queries disjoint from both formal workloads."""
+    validate_workload_config(config)
+    rng = random.Random(config["workload_seed"] + 2)
+    base_queries: list[dict[str, Any]] = []
+    for index in range(5):
+        sentinel_score = config["score_max"] + 1 + index
+        base_queries.extend(
+            [
+                {
+                    "type": "id_eq",
+                    "value": config["record_count"] + index,
+                },
+                {
+                    "type": "category_eq",
+                    "value": f"warmup_c{index:02d}",
+                },
+                {
+                    "type": "region_status",
+                    "region": f"warmup_r{index}",
+                    "status": f"warmup_s{index}",
+                },
+                {
+                    "type": "score_range",
+                    "min": sentinel_score,
+                    "max": sentinel_score,
+                },
+                {
+                    "type": "tag_prefix",
+                    "prefix": f"warmup_{index}",
+                },
+            ]
+        )
+
+    warmup: list[dict[str, Any]] = []
+    while len(warmup) < config["warmup_query_count"]:
+        cycle = list(base_queries)
+        rng.shuffle(cycle)
+        warmup.extend(cycle)
+    warmup = warmup[: config["warmup_query_count"]]
+    return _assign_query_ids(warmup)
+
+
 def calculate_sha256(path: str | Path) -> str:
     digest = hashlib.sha256()
     with Path(path).open("rb") as file:
@@ -262,8 +311,10 @@ def generate_workloads(
 
     cold = generate_cold_unique(config)
     mixed = generate_mixed_hot(config)
+    warmup = generate_warmup(config)
     cold_path = write_jsonl(cold, base_dir / config["cold_unique_output"])
     mixed_path = write_jsonl(mixed, base_dir / config["mixed_hot_output"])
+    warmup_path = write_jsonl(warmup, base_dir / config["warmup_output"])
 
     manifest = {
         "seed": config["workload_seed"],
@@ -282,6 +333,11 @@ def generate_workloads(
             },
             "path": config["mixed_hot_output"],
             "sha256": calculate_sha256(mixed_path),
+        },
+        "warmup": {
+            **summarize_workload(warmup),
+            "path": config["warmup_output"],
+            "sha256": calculate_sha256(warmup_path),
         },
     }
     manifest_path = base_dir / config["workload_manifest_output"]
@@ -312,6 +368,8 @@ def main() -> None:
     print(f"mixed_hot={manifest['mixed_hot']['query_count']}")
     print(f"mixed_hot_unique={manifest['mixed_hot']['unique_query_count']}")
     print(f"mixed_hot_sha256={manifest['mixed_hot']['sha256']}")
+    print(f"warmup={manifest['warmup']['query_count']}")
+    print(f"warmup_sha256={manifest['warmup']['sha256']}")
 
 
 if __name__ == "__main__":

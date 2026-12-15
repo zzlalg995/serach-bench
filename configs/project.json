@@ -12,8 +12,10 @@
   "queries_per_type": 20,
   "hot_pool_size_per_type": 5,
   "mixed_hot_ratio": 0.5,
+  "warmup_query_count": 100,
   "cache_capacity": 32,
   "cold_unique_output": "workloads/cold_unique.jsonl",
   "mixed_hot_output": "workloads/mixed_hot.jsonl",
+  "warmup_output": "workloads/warmup.jsonl",
   "workload_manifest_output": "workloads/manifest.json"
 }
