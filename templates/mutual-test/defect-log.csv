@@ -1,0 +1,1 @@
+defect_id,direction,counterpart_group,test_case,title,discovered_by,discovered_at,target_commit,environment,repro_steps,expected_result,actual_result,evidence_path,severity,response_status,response_reason,owner,due_date,fix_commit,regression_result,closed_by,closed_at
