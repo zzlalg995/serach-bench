@@ -34,7 +34,7 @@ results/acceptance-report.json
 
 ## 三、剩余事项
 
-- 教师对B级功能范围的实际确认仍待完成；
+- 教师已确认当前B级功能范围，记录见`docs/teacher-confirmation.md`；
 - 三项真实人工交叉互测尚未发生；
 - 外部AI测试的历史结果为“完整运行未完成、暂不判定”，不得改成通过。
 

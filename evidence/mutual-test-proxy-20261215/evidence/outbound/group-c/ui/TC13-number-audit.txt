@@ -1,0 +1,4 @@
+aggregate rows: 18 aggregate files: 1
+cold_unique index/base qps= 32.38017918164451 cache/base qps= 30.938686512056496 cache/index qps= 0.955482251611345 base p95/index p95= 6.186782108214047 base p95/cache p95= 6.172388188995867
+mixed_hot index/base qps= 35.080170398698215 cache/base qps= 46.0096270814993 cache/index qps= 1.3115565448680564 base p95/index p95= 7.4401550387596895 base p95/cache p95= 8.450552933718392
+index peak/base peak ratios: 14.318933690368542 15.161834330482069

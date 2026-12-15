@@ -1,0 +1,3 @@
+records=100
+path=C:\emotion\mutual-test-simulation-20261215\group-a-core\data\records.csv
+sha256=14db91c9d7dc26b84276fffccb3a6fca66dd8fe2210b62b3082a2985938ae1a5

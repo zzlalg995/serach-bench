@@ -1,0 +1,25 @@
+日期：2026-12-15
+用途：复查代理模拟报告中的备用环境干净安装问题
+
+环境：
+Python 3.10.11
+Windows
+新建临时虚拟环境，不继承系统站点包
+
+命令：
+python -m venv <临时目录>
+<临时目录>\Scripts\python.exe -m pip install --disable-pip-version-check -r requirements.txt
+<临时目录>\Scripts\python.exe -m unittest discover -s tests -q
+
+安装结果：
+Successfully installed pandas-2.3.3 streamlit-1.65.0及所需传递依赖
+
+测试结果：
+----------------------------------------------------------------------
+Ran 40 tests in 1.540s
+OK
+
+说明：
+本次证明当前仓库可以在全新的Python 3.10.11虚拟环境中按requirements安装并
+通过40项测试。
+该结果不能证明指定Python 3.12环境兼容，也不能改变代理模拟测试的性质。

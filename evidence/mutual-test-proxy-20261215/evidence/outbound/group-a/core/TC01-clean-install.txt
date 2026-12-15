@@ -1,0 +1,6 @@
+Looking in indexes: http://mirrors.aliyun.com/pypi/simple/
+Collecting pandas==2.3.3
+  Downloading http://mirrors.aliyun.com/pypi/packages/85/72/530900610650f54a35a19476eca5104f38555afccda1aa11a92ee14cb21d/pandas-2.3.3-cp310-cp310-win_amd64.whl (11.3 MB)
+     -------------------------------------- 11.3/11.3 MB 161.5 kB/s eta 0:00:00
+Collecting streamlit==1.65.0
+  Downloading http://mirrors.aliyun.com/pypi/packages/fa/e3/5c9d2e88563c9974e53ac744b1523ebb1fd8f0ebb1ecc28a5f6f6bb0baea/streamlit-1.65.0-py3-none-any.whl (10.3 MB)

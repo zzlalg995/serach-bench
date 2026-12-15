@@ -1,0 +1,15 @@
+Repository: https://github.com/zzlalg995/serach-bench
+Commit: a14f89bc848c11f5d022b318a6ade09466c5d905
+----- README.md -----
+55:## 当前进度
+58:- [ ] 生成固定数据集
+59:- [ ] 生成固定查询负载
+60:- [ ] 完成全表扫描基线
+61:- [ ] 完成索引版
+62:- [ ] 完成缓存版
+63:- [ ] 完成基准测试
+64:- [ ] 完成可视化页面
+----- docs/formal-experiment-results.md -----
+38:- 18份聚合结果；
+138:图表、页面展示和最终报告将在后续步骤从这些原始文件生成，不重新手工编造数字。
+Actual counter-evidence: Streamlit page loaded and switched; 18 aggregate rows exist in 1 CSV file.

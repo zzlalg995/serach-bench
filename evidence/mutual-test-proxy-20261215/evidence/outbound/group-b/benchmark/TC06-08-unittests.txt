@@ -1,0 +1,18 @@
+test_cached_list_is_returned_as_a_copy (tests.test_cache.LRUCacheTests) ... ok
+test_invalid_capacity_is_rejected (tests.test_cache.LRUCacheTests) ... ok
+test_least_recently_used_entry_is_evicted (tests.test_cache.LRUCacheTests) ... ok
+test_query_id_does_not_change_cache_key (tests.test_cache.LRUCacheTests) ... ok
+test_zero_capacity_disables_storage (tests.test_cache.LRUCacheTests) ... ok
+test_both_workloads_match_across_all_three_strategies (tests.test_indexed_cache.IndexedCacheEngineTests) ... ok
+test_empty_result_is_cached_as_a_hit (tests.test_indexed_cache.IndexedCacheEngineTests) ... ok
+test_mixed_hot_workload_has_hits_and_cold_workload_does_not (tests.test_indexed_cache.IndexedCacheEngineTests) ... ok
+test_search_before_build_is_rejected (tests.test_indexed_cache.IndexedCacheEngineTests) ... ok
+test_isolated_runner_writes_raw_and_aggregate_results (tests.test_benchmark.BenchmarkRunnerTests) ... ok
+test_calculate_metrics (tests.test_benchmark.BenchmarkStatisticsTests) ... ok
+test_memory_monitor_returns_nonnegative_values (tests.test_benchmark.BenchmarkStatisticsTests) ... ok
+test_nearest_rank_p95 (tests.test_benchmark.BenchmarkStatisticsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.180s
+
+OK

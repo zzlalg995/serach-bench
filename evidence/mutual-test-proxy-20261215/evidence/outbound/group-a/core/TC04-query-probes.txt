@@ -1,0 +1,8 @@
+VALID {'type': 'id_eq', 'value': 7} count=1 sorted=True ids=[7]
+VALID {'type': 'category_eq', 'value': 'c07'} count=3 sorted=True ids=[28, 51, 79]
+VALID {'type': 'region_status', 'region': 'r0', 'status': 's0'} count=1 sorted=True ids=[56]
+VALID {'type': 'score_range', 'min': 500, 'max': 700} count=19 sorted=True ids=[2, 3, 6, 10, 15, 18, 24, 27, 31, 32]
+VALID {'type': 'tag_prefix', 'prefix': 'tag_17'} count=7 sorted=True ids=[9, 18, 53, 55, 62, 95, 98]
+VALID {'type': 'id_eq', 'value': 999999} count=0 sorted=True ids=[]
+INVALID_REJECTED {'type': 'unknown'} -> QueryValidationError: 未知查询类型: unknown
+INVALID_REJECTED {'type': 'score_range', 'min': 800, 'max': 100} -> QueryValidationError: min 不能大于 max

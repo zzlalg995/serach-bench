@@ -1,0 +1,45 @@
+test_five_query_types_return_expected_sorted_ids (test_baseline.BaselineEngineTests) ... ok
+test_invalid_queries_raise_clear_errors (test_baseline.BaselineEngineTests) ... ok
+test_no_match_returns_empty_list (test_baseline.BaselineEngineTests) ... ok
+test_search_before_build_is_rejected (test_baseline.BaselineEngineTests) ... ok
+test_search_timed_returns_same_result_and_nonnegative_time (test_baseline.BaselineEngineTests) ... ok
+test_isolated_runner_writes_raw_and_aggregate_results (test_benchmark.BenchmarkRunnerTests) ... ok
+test_calculate_metrics (test_benchmark.BenchmarkStatisticsTests) ... ok
+test_memory_monitor_returns_nonnegative_values (test_benchmark.BenchmarkStatisticsTests) ... ok
+test_nearest_rank_p95 (test_benchmark.BenchmarkStatisticsTests) ... ok
+test_cached_list_is_returned_as_a_copy (test_cache.LRUCacheTests) ... ok
+test_invalid_capacity_is_rejected (test_cache.LRUCacheTests) ... ok
+test_least_recently_used_entry_is_evicted (test_cache.LRUCacheTests) ... ok
+test_query_id_does_not_change_cache_key (test_cache.LRUCacheTests) ... ok
+test_zero_capacity_disables_storage (test_cache.LRUCacheTests) ... ok
+test_default_dataset_has_expected_shape_and_ranges (test_data_generator.DataGeneratorTests) ... ok
+test_fixed_seed_generates_the_same_bytes (test_data_generator.DataGeneratorTests) ... ok
+test_invalid_record_count_is_rejected (test_data_generator.DataGeneratorTests) ... ok
+test_record_count_override_does_not_modify_config (test_data_generator.DataGeneratorTests) ... ok
+test_aggregate_contains_three_sizes_and_three_strategies (test_data_view.DataViewTests) ... ok
+test_filter_keeps_expected_three_strategies (test_data_view.DataViewTests) ... ok
+test_missing_trace_raises (test_data_view.DataViewTests) ... ok
+test_raw_trace_has_100_queries_and_cache_hits (test_data_view.DataViewTests) ... ok
+test_page_starts_without_exception (test_data_view.StreamlitPageTests) ... 2026-12-15 19:50:49.704 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_one_small_size_creates_combined_manifest_and_results (test_formal_runner.FormalRunnerTests) ... ok
+test_all_100_cold_queries_match_baseline (test_indexed.IndexedEngineTests) ... ok
+test_duplicate_record_id_is_rejected (test_indexed.IndexedEngineTests) ... ok
+test_five_query_types_return_expected_sorted_ids (test_indexed.IndexedEngineTests) ... ok
+test_no_match_returns_empty_list (test_indexed.IndexedEngineTests) ... ok
+test_search_before_build_is_rejected (test_indexed.IndexedEngineTests) ... ok
+test_both_workloads_match_across_all_three_strategies (test_indexed_cache.IndexedCacheEngineTests) ... ok
+test_empty_result_is_cached_as_a_hit (test_indexed_cache.IndexedCacheEngineTests) ... ok
+test_mixed_hot_workload_has_hits_and_cold_workload_does_not (test_indexed_cache.IndexedCacheEngineTests) ... ok
+test_search_before_build_is_rejected (test_indexed_cache.IndexedCacheEngineTests) ... ok
+test_all_query_parameters_are_in_domain (test_workload_generator.WorkloadGeneratorTests) ... ok
+test_cold_workload_contains_no_duplicate_queries (test_workload_generator.WorkloadGeneratorTests) ... ok
+test_generation_is_reproducible (test_workload_generator.WorkloadGeneratorTests) ... ok
+test_mixed_workload_contains_real_repeated_queries (test_workload_generator.WorkloadGeneratorTests) ... ok
+test_warmup_is_counted_and_disjoint_from_formal_workloads (test_workload_generator.WorkloadGeneratorTests) ... ok
+test_workloads_have_expected_counts_and_query_ids (test_workload_generator.WorkloadGeneratorTests) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 1.755s
+
+OK

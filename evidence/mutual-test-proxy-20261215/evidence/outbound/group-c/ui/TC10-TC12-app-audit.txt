@@ -1,0 +1,18 @@
+2026-12-15 19:54:41.298 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+initial main metrics: {'全表扫描': ('52 QPS', 'P95 24.94 ms'), '索引检索': ('1,674 QPS', 'P95 4.03 ms'), '索引＋缓存': ('1,600 QPS', 'P95 4.04 ms'), '命中率': ('0.0%', ''), '命中次数': ('0', ''), '未命中次数': ('100', ''), '淘汰次数': ('68', '')}
+initial trace caption: 共100条正式查询；该表来自对应轮次的原始CSV。
+initial trace rows: 100
+changed subheader: 50,000 条数据｜混合热点查询
+changed main metrics: {'索引＋缓存': ('5,003 QPS', 'P95 1.31 ms'), '命中率': ('20.0%', ''), '命中次数': ('20', ''), '未命中次数': ('80', ''), '淘汰次数': ('48', '')}
+changed aggregate display: [{'策略': '索引＋缓存', '策略代码': 'indexed_cache', 'QPS': 5003.03, '平均延迟(ms)': 0.2, 'P95(ms)': 1.306, '建索引时间(ms)': 70.196, 'Python当前内存(MB)': 6.211, 'Python峰值内存(MB)': 11.191, '缓存命中率': '20.0%'}]
+changed cache metrics: {'命中率': ('20.0%', ''), '命中次数': ('20', ''), '未命中次数': ('80', ''), '淘汰次数': ('48', '')}
+changed trace caption: 共100条正式查询；该表来自对应轮次的原始CSV。
+changed trace rows: 100
+trace repeat 2 caption: 共100条正式查询；该表来自对应轮次的原始CSV。
+trace matches raw CSV: True rows: 100
+trace columns: ['query_id', 'query_type', 'elapsed_ms', 'result_count', 'cache_hit'] cache hit count: 20
+empty strategy warning: ['请至少选择一种检索策略。']
+unknown query: QueryValidationError \u672a\u77e5\u67e5\u8be2\u7c7b\u578b: unknown
+min greater than max: QueryValidationError min \u4e0d\u80fd\u5927\u4e8e max
+search before build: RuntimeError \u8c03\u7528 search \u524d\u5fc5\u987b\u5148\u8c03\u7528 build
+missing result: FileNotFoundError \u627e\u4e0d\u5230\u9010\u6761\u67e5\u8be2\u7ed3\u679c: C:\\emotion\\mutual-test-simulation-20261215\\group-c-ui\\results\\formal-20261215\\sizes\\50000\\raw\\mixed_hot\\missing\\run-01-queries.csv

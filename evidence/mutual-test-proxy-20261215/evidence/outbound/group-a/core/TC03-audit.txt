@@ -1,0 +1,6 @@
+cold_unique: rows=100 logical_unique=100 declared_count=100 declared_unique=100 sha256=998bbb3d1e92125f553ea4d30598d031483408b47ce0cf5482e9e932442f34ba sha_matches=True
+mixed_hot: rows=100 logical_unique=75 declared_count=100 declared_unique=75 sha256=f8fd44e4365432b8cb4105a643aa68b3a1ee8881229f60be8277fcc18ca0b2df sha_matches=True
+warmup: rows=100 logical_unique=25 declared_count=100 declared_unique=25 sha256=5a5052a93b671efdecb1e58e8b9ccdc8ec2448556f9c7f503f2c6ca8a7b950be sha_matches=True
+cold_unique_unique=True
+warmup_intersection_with_cold=0
+warmup_intersection_with_mixed=0

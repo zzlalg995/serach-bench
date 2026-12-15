@@ -1,0 +1,17 @@
+LRU B retained after put C: False
+capacity0 size: 0
+empty hit: True {'capacity': 2, 'size': 1, 'hits': 1, 'misses': 0, 'inserts': 1, 'evictions': 0}
+copy isolated from external mutation: True
+manifest: {"aggregate_group_count": 18, "cache_capacity": 32, "completed_run_count": 54, "dataset_sizes": [10000, 50000, 100000], "datasets": [{"dataset_size": 10000, "path": "data\\records_10000.csv", "sha256": "949208d5fc64dc53f39996cfa0824902c9ffabface6d950e27aae0694449ff18"}, {"dataset_size": 50000, "path": "data\\records_50000.csv", "sha256": "49b2d8fae8a170ebaf4880e122bd3949e29181dc6d326bbd3250faa7084a1953"}, {"dataset_size": 100000, "path": "data\\records_100000.csv", "sha256": "701d1ef74e377ebb638d4e8dd15b217d1a79ba085d959a5b237e0cd1054fc9c2"}], "repeats": 3, "strategies": ["baseline", "indexed", "indexed_cache"], "warmup": "workloads\\warmup.jsonl", "workloads": ["workloads\\cold_unique.jsonl", "workloads\\mixed_hot.jsonl"]}
+rows: 54 success: 54 query files: 54
+query row counts: [(100, 54)]
+repeats per combination: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+repeat numbers: ['1', '2', '3']
+query counts: [100]
+cache capacities: ['32']
+cold_unique cache_hits [0]
+cold_unique cache_misses [100]
+cold_unique cache_evictions [68]
+mixed_hot cache_hits [20]
+mixed_hot cache_misses [80]
+mixed_hot cache_evictions [48]
