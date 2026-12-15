@@ -1,0 +1,39 @@
+{
+  "project": "固定数据集上的多策略检索性能比较平台",
+  "version": "V0.2",
+  "passed": true,
+  "check_count": 6,
+  "passed_count": 6,
+  "checks": [
+    {
+      "name": "自动化测试",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "数据可复现",
+      "passed": true,
+      "detail": "100 records, sha256=14db91c9d7dc26b84276fffccb3a6fca66dd8fe2210b62b3082a2985938ae1a5"
+    },
+    {
+      "name": "查询负载哈希",
+      "passed": true,
+      "detail": "cold_unique, mixed_hot, warmup"
+    },
+    {
+      "name": "三种策略结果一致",
+      "passed": true,
+      "detail": "cold_unique=100/100, mixed_hot=100/100"
+    },
+    {
+      "name": "正式实验完整",
+      "passed": true,
+      "detail": "54 successful runs, 54 query files with 100 rows each"
+    },
+    {
+      "name": "页面汇总可读取",
+      "passed": true,
+      "detail": "18 aggregate groups, 3 selected strategies"
+    }
+  ]
+}
