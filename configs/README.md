@@ -14,6 +14,7 @@
 - `queries_per_type`：每类查询数量；
 - `hot_pool_size_per_type`：每类热点查询池大小；
 - `mixed_hot_ratio`：混合热点负载的热点位置比例；
+- `cache_capacity`：索引加缓存策略的固定LRU容量；
 - `cold_unique_output`、`mixed_hot_output`：两套查询负载文件；
 - `workload_manifest_output`：查询负载清单文件。
 

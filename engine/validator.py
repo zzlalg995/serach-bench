@@ -11,6 +11,7 @@ from engine.base import SearchEngine
 from engine.baseline import BaselineEngine
 from engine.data_io import load_queries, load_records
 from engine.indexed import IndexedEngine
+from engine.indexed_cache import IndexedCacheEngine
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +76,17 @@ def parse_args() -> argparse.Namespace:
         default=str(ROOT / "workloads" / "cold_unique.jsonl"),
         help="Workload JSON Lines path.",
     )
+    parser.add_argument(
+        "--include-cache",
+        action="store_true",
+        help="Also compare indexed_cache with baseline.",
+    )
+    parser.add_argument(
+        "--cache-capacity",
+        type=int,
+        default=32,
+        help="LRU capacity used with --include-cache.",
+    )
     return parser.parse_args()
 
 
@@ -87,7 +99,13 @@ def main() -> None:
     baseline.build(records)
     indexed.build(records)
 
-    report = validate_engines([baseline, indexed], queries)
+    engines: list[SearchEngine] = [baseline, indexed]
+    if args.include_cache:
+        cached_index = IndexedCacheEngine(args.cache_capacity)
+        cached_index.build(records)
+        engines.append(cached_index)
+
+    report = validate_engines(engines, queries)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if not report["consistent"]:
         raise SystemExit(1)
