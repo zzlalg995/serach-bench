@@ -113,8 +113,8 @@ list(range(1, int(manifest["repeats"]) + 1))
 
 ### DEF-04 待确认 正式实验轮数口径不同
 
-早期`docssubmission01.md`要求“预热1次、正式测试5轮”，当前仓库正式方案和
-已保存结果是3轮，共54轮。
+早期位于根目录的`docssubmission01.md`（现`docs/submission01.md`）要求
+“预热1次、正式测试5轮”，当前仓库正式方案和已保存结果是3轮，共54轮。
 
 两套口径需要统一：
 
