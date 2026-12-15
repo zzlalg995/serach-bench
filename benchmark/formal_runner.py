@@ -15,6 +15,11 @@ from data_generator.generate import (
     generate_dataset,
     load_config,
 )
+from engine.baseline import BaselineEngine
+from engine.data_io import load_queries, load_records
+from engine.indexed import IndexedEngine
+from engine.indexed_cache import IndexedCacheEngine
+from engine.validator import validate_engines
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,6 +85,43 @@ def run_formal_experiments(
         )
 
         size_output = output / "sizes" / str(size)
+        records = load_records(data_path)
+        correctness_reports: list[dict[str, Any]] = []
+        for workload in workloads:
+            queries = load_queries(workload)
+            engines = [
+                BaselineEngine(),
+                IndexedEngine(),
+                IndexedCacheEngine(experiment_config["cache_capacity"]),
+            ]
+            for engine in engines:
+                engine.build(records)
+            report = validate_engines(engines, queries)
+            try:
+                workload_display = str(workload.relative_to(ROOT))
+            except ValueError:
+                workload_display = str(workload)
+            report["workload"] = workload_display
+            correctness_reports.append(report)
+            if not report["consistent"]:
+                correctness_path = (
+                    size_output / "summary" / "correctness.json"
+                )
+                correctness_path.parent.mkdir(parents=True, exist_ok=True)
+                correctness_path.write_text(
+                    json.dumps(correctness_reports, ensure_ascii=False, indent=2)
+                    + "\n",
+                    encoding="utf-8",
+                )
+                raise RuntimeError(
+                    f"{size}条数据的{workload.name}未通过三策略一致性检查"
+                )
+        correctness_path = size_output / "summary" / "correctness.json"
+        correctness_path.parent.mkdir(parents=True, exist_ok=True)
+        correctness_path.write_text(
+            json.dumps(correctness_reports, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         run_benchmark(
             data_path=data_path,
             workload_paths=workloads,
@@ -124,6 +166,7 @@ def run_formal_experiments(
         "strategies": experiment_config["strategies"],
         "repeats": experiment_config["repeats"],
         "cache_capacity": experiment_config["cache_capacity"],
+        "correctness_gate": "passed_before_benchmark",
         "datasets": datasets,
         "completed_run_count": len(all_run_rows),
         "aggregate_group_count": len(all_aggregate_rows),

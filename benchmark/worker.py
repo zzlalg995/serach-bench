@@ -151,18 +151,32 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    if args.repeat <= 0:
-        raise ValueError("repeat 必须是正整数")
-    records = load_records(args.data)
-    queries = load_queries(args.workload)
-    warmup = load_queries(args.warmup)
-    if args.mode == "timing":
-        if not args.query_output:
-            raise ValueError("timing 模式必须提供 --query-output")
-        payload = run_timing(args, records, queries, warmup)
-    else:
-        payload = run_memory(args, records, queries, warmup)
-    _write_json(args.result, payload)
+    try:
+        if args.repeat <= 0:
+            raise ValueError("repeat 必须是正整数")
+        records = load_records(args.data)
+        queries = load_queries(args.workload)
+        warmup = load_queries(args.warmup)
+        if args.mode == "timing":
+            if not args.query_output:
+                raise ValueError("timing 模式必须提供 --query-output")
+            payload = run_timing(args, records, queries, warmup)
+        else:
+            payload = run_memory(args, records, queries, warmup)
+        _write_json(args.result, payload)
+    except Exception as error:
+        _write_json(
+            args.result,
+            {
+                "success": False,
+                "strategy": args.strategy,
+                "repeat": args.repeat,
+                "workload_name": args.workload_name,
+                "error_type": type(error).__name__,
+                "error": str(error),
+            },
+        )
+        raise
 
 
 if __name__ == "__main__":

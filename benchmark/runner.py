@@ -77,6 +77,8 @@ def _write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str]) ->
 def _aggregate(run_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for row in run_rows:
+        if row.get("success") is not True:
+            continue
         groups.setdefault((row["workload_name"], row["strategy"]), []).append(row)
 
     output: list[dict[str, Any]] = []
@@ -119,6 +121,38 @@ def run_benchmark(
     git_commit = current_git_commit()
 
     run_rows: list[dict[str, Any]] = []
+    summary_fields = [
+        "git_commit",
+        "python_version",
+        "dataset_size",
+        "dataset_sha256",
+        "workload_name",
+        "workload_sha256",
+        "strategy",
+        "cache_capacity",
+        "repeat_number",
+        "query_count",
+        "qps",
+        "mean_ms",
+        "p95_ms",
+        "build_time_ms",
+        "tracemalloc_current_mb",
+        "tracemalloc_peak_mb",
+        "cache_hit_rate",
+        "cache_hits",
+        "cache_misses",
+        "cache_evictions",
+        "success",
+        "error_message",
+    ]
+    runs_path = output / "raw" / "runs.csv"
+    _write_csv(runs_path, [], summary_fields)
+
+    def load_worker_payload(path: Path) -> dict[str, Any]:
+        if not path.exists():
+            return {}
+        return json.loads(path.read_text(encoding="utf-8"))
+
     for workload_arg in workload_paths:
         workload = Path(workload_arg).resolve()
         workload_name = workload.stem
@@ -145,35 +179,53 @@ def run_benchmark(
                     "--strategy",
                     strategy,
                 ]
-                _run_worker(
-                    [
-                        sys.executable,
-                        "-m",
-                        "benchmark.worker",
-                        *common,
-                        "--mode",
-                        "timing",
-                        "--result",
-                        str(timing_json),
-                        "--query-output",
-                        str(query_csv),
-                    ]
-                )
-                _run_worker(
-                    [
-                        sys.executable,
-                        "-m",
-                        "benchmark.worker",
-                        *common,
-                        "--mode",
-                        "memory",
-                        "--result",
-                        str(memory_json),
-                    ]
-                )
-                timing = json.loads(timing_json.read_text(encoding="utf-8"))
-                memory = json.loads(memory_json.read_text(encoding="utf-8"))
+                error_message = ""
+                try:
+                    _run_worker(
+                        [
+                            sys.executable,
+                            "-m",
+                            "benchmark.worker",
+                            *common,
+                            "--mode",
+                            "timing",
+                            "--result",
+                            str(timing_json),
+                            "--query-output",
+                            str(query_csv),
+                        ]
+                    )
+                    _run_worker(
+                        [
+                            sys.executable,
+                            "-m",
+                            "benchmark.worker",
+                            *common,
+                            "--mode",
+                            "memory",
+                            "--result",
+                            str(memory_json),
+                        ]
+                    )
+                except Exception as error:
+                    error_message = f"{type(error).__name__}: {error}"
+
+                timing = load_worker_payload(timing_json)
+                memory = load_worker_payload(memory_json)
+                if not error_message:
+                    for label, payload in (("timing", timing), ("memory", memory)):
+                        if payload.get("success") is False:
+                            error_message = (
+                                f"{label}: {payload.get('error_type', 'Error')}: "
+                                f"{payload.get('error', '')}"
+                            )
+                            break
                 cache_stats = timing.get("cache_stats") or {}
+                success = (
+                    not error_message
+                    and timing.get("success") is True
+                    and memory.get("success") is True
+                )
                 run_rows.append(
                     {
                         "git_commit": git_commit,
@@ -185,45 +237,27 @@ def run_benchmark(
                         "strategy": strategy,
                         "cache_capacity": cache_capacity,
                         "repeat_number": repeat,
-                        "query_count": timing["query_count"],
-                        "qps": timing["qps"],
-                        "mean_ms": timing["mean_ms"],
-                        "p95_ms": timing["p95_ms"],
-                        "build_time_ms": timing["build_time_ms"],
-                        "tracemalloc_current_mb": memory["tracemalloc_current_mb"],
-                        "tracemalloc_peak_mb": memory["tracemalloc_peak_mb"],
+                        "query_count": timing.get("query_count", ""),
+                        "qps": timing.get("qps", ""),
+                        "mean_ms": timing.get("mean_ms", ""),
+                        "p95_ms": timing.get("p95_ms", ""),
+                        "build_time_ms": timing.get("build_time_ms", ""),
+                        "tracemalloc_current_mb": memory.get(
+                            "tracemalloc_current_mb", ""
+                        ),
+                        "tracemalloc_peak_mb": memory.get("tracemalloc_peak_mb", ""),
                         "cache_hit_rate": timing.get("cache_hit_rate", ""),
                         "cache_hits": cache_stats.get("hits", ""),
                         "cache_misses": cache_stats.get("misses", ""),
                         "cache_evictions": cache_stats.get("evictions", ""),
-                        "success": timing["success"] and memory["success"],
+                        "success": success,
+                        "error_message": error_message,
                     }
                 )
+                # Write after every combination so a later exception cannot erase
+                # completed or failed run evidence.
+                _write_csv(runs_path, run_rows, summary_fields)
 
-    summary_fields = [
-        "git_commit",
-        "python_version",
-        "dataset_size",
-        "dataset_sha256",
-        "workload_name",
-        "workload_sha256",
-        "strategy",
-        "cache_capacity",
-        "repeat_number",
-        "query_count",
-        "qps",
-        "mean_ms",
-        "p95_ms",
-        "build_time_ms",
-        "tracemalloc_current_mb",
-        "tracemalloc_peak_mb",
-        "cache_hit_rate",
-        "cache_hits",
-        "cache_misses",
-        "cache_evictions",
-        "success",
-    ]
-    _write_csv(output / "raw" / "runs.csv", run_rows, summary_fields)
     aggregate_rows = _aggregate(run_rows)
     aggregate_fields = [
         "workload_name",
@@ -236,7 +270,13 @@ def run_benchmark(
         aggregate_rows,
         aggregate_fields,
     )
-    return {"run_count": len(run_rows), "aggregate": aggregate_rows}
+    success_count = sum(row["success"] is True for row in run_rows)
+    return {
+        "run_count": len(run_rows),
+        "success_count": success_count,
+        "failure_count": len(run_rows) - success_count,
+        "aggregate": aggregate_rows,
+    }
 
 
 def parse_args() -> argparse.Namespace:
@@ -282,7 +322,11 @@ def main() -> None:
         cache_capacity=args.cache_capacity,
     )
     print(f"run_count={result['run_count']}")
+    print(f"success_count={result['success_count']}")
+    print(f"failure_count={result['failure_count']}")
     print(f"aggregate_groups={len(result['aggregate'])}")
+    if result["failure_count"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

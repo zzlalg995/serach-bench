@@ -39,6 +39,13 @@ class FormalRunnerTests(unittest.TestCase):
             manifest_path = output / "summary" / "experiment_manifest.json"
             self.assertTrue(manifest_path.exists())
             self.assertEqual(
+                manifest["correctness_gate"],
+                "passed_before_benchmark",
+            )
+            self.assertTrue(
+                (output / "sizes" / "20" / "summary" / "correctness.json").exists()
+            )
+            self.assertEqual(
                 json.loads(manifest_path.read_text(encoding="utf-8"))["datasets"][0][
                     "dataset_size"
                 ],
