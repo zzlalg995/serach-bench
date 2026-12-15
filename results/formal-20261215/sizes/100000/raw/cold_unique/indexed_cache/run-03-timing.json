@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "strategy": "indexed_cache",
+  "repeat": 3,
+  "workload_name": "cold_unique",
+  "build_time_ms": 202.33710000002247,
+  "query_count": 100,
+  "elapsed_seconds": 0.06529099999999999,
+  "qps": 1531.604662204592,
+  "mean_ms": 0.6529099999999999,
+  "p95_ms": 4.2757,
+  "cache_hit_rate": 0.0,
+  "cache_stats": {
+    "capacity": 32,
+    "size": 32,
+    "hits": 0,
+    "misses": 100,
+    "inserts": 100,
+    "evictions": 68
+  }
+}

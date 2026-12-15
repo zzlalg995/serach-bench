@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "strategy": "baseline",
+  "repeat": 2,
+  "workload_name": "mixed_hot",
+  "build_time_ms": 0.24369999982809532,
+  "query_count": 100,
+  "elapsed_seconds": 0.9019478999999995,
+  "qps": 110.87114898765223,
+  "mean_ms": 9.019478999999995,
+  "p95_ms": 12.1599,
+  "cache_stats": null
+}

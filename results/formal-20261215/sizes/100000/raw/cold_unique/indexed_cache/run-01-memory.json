@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "strategy": "indexed_cache",
+  "repeat": 1,
+  "workload_name": "cold_unique",
+  "tracemalloc_current_mb": 12.498794555664062,
+  "tracemalloc_peak_mb": 21.867698669433594
+}

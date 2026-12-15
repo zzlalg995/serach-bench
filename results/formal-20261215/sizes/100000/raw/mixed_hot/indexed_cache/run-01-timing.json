@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "strategy": "indexed_cache",
+  "repeat": 1,
+  "workload_name": "mixed_hot",
+  "build_time_ms": 177.6770999999826,
+  "query_count": 100,
+  "elapsed_seconds": 0.043732099999999996,
+  "qps": 2286.6498521680874,
+  "mean_ms": 0.43732099999999996,
+  "p95_ms": 2.9796,
+  "cache_hit_rate": 0.2,
+  "cache_stats": {
+    "capacity": 32,
+    "size": 32,
+    "hits": 20,
+    "misses": 80,
+    "inserts": 80,
+    "evictions": 48
+  }
+}

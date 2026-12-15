@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "strategy": "baseline",
+  "repeat": 2,
+  "workload_name": "cold_unique",
+  "build_time_ms": 0.012599999990925426,
+  "query_count": 100,
+  "elapsed_seconds": 0.1634937,
+  "qps": 611.6443630549679,
+  "mean_ms": 1.6349369999999999,
+  "p95_ms": 2.361,
+  "cache_stats": null
+}

@@ -1,0 +1,38 @@
+{
+  "dataset_sizes": [
+    10000,
+    50000,
+    100000
+  ],
+  "workloads": [
+    "workloads\\cold_unique.jsonl",
+    "workloads\\mixed_hot.jsonl"
+  ],
+  "warmup": "workloads\\warmup.jsonl",
+  "strategies": [
+    "baseline",
+    "indexed",
+    "indexed_cache"
+  ],
+  "repeats": 3,
+  "cache_capacity": 32,
+  "datasets": [
+    {
+      "dataset_size": 10000,
+      "path": "data\\records_10000.csv",
+      "sha256": "949208d5fc64dc53f39996cfa0824902c9ffabface6d950e27aae0694449ff18"
+    },
+    {
+      "dataset_size": 50000,
+      "path": "data\\records_50000.csv",
+      "sha256": "49b2d8fae8a170ebaf4880e122bd3949e29181dc6d326bbd3250faa7084a1953"
+    },
+    {
+      "dataset_size": 100000,
+      "path": "data\\records_100000.csv",
+      "sha256": "701d1ef74e377ebb638d4e8dd15b217d1a79ba085d959a5b237e0cd1054fc9c2"
+    }
+  ],
+  "completed_run_count": 54,
+  "aggregate_group_count": 18
+}

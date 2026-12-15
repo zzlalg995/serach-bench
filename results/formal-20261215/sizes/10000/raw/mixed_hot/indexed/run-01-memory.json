@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "strategy": "indexed",
+  "repeat": 1,
+  "workload_name": "mixed_hot",
+  "tracemalloc_current_mb": 0.8861312866210938,
+  "tracemalloc_peak_mb": 2.0091705322265625
+}
