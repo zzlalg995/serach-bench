@@ -1,0 +1,17 @@
+{
+  "dataset_sizes": [10000, 50000, 100000],
+  "workloads": [
+    "workloads/cold_unique.jsonl",
+    "workloads/mixed_hot.jsonl"
+  ],
+  "warmup": "workloads/warmup.jsonl",
+  "strategies": [
+    "baseline",
+    "indexed",
+    "indexed_cache"
+  ],
+  "repeats": 3,
+  "cache_capacity": 32,
+  "data_directory": "data",
+  "output_directory": "results/formal-20261215"
+}
