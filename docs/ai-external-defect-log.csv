@@ -1,5 +1,5 @@
 defect_id,source,test_cases,title,severity,file,confirmation_status,owner,fix_status,close_status
-DEF-01,AI辅助独立测试,TC-12,非法查询类型可能产生TypeError,P1,engine/query.py,当前代码复核成立,张钧豪,未修复,待修复
-DEF-02,AI辅助独立测试,TC-10;TC-11,页面可能继续读取过期结果,P1,app/streamlit_app.py,当前代码复核成立,曾子良,未修复,待修复
-DEF-03,AI辅助独立测试,TC-11,页面轮次选择写死为三轮,P2,app/streamlit_app.py,当前代码复核成立,曾子良,未修复,待修复
-DEF-04,AI辅助独立测试,TC-07,早期材料五轮与当前正式结果三轮口径不同,待确认,docssubmission01.md;configs/formal_experiment.json,本组确认文档不一致,马子昆,等待老师确认,待确认
+DEF-01,AI辅助独立测试,TC-12,非法查询类型可能产生TypeError,P1,engine/query.py,已修复并增加回归测试,张钧豪,已修复并通过40项测试,已关闭
+DEF-02,AI辅助独立测试,TC-10;TC-11,页面可能继续读取过期结果,P1,app/streamlit_app.py,已移除过期缓存并增加刷新按钮,曾子良,已修复并通过页面启动测试,已关闭
+DEF-03,AI辅助独立测试,TC-11,页面轮次选择写死为三轮,P2,app/streamlit_app.py,已改为读取清单动态生成,曾子良,已通过3轮/5轮/非法值测试,已关闭
+DEF-04,AI辅助独立测试,TC-07,早期材料五轮与当前正式结果三轮口径不同,待确认,docssubmission01.md;configs/formal_experiment.json,已依据指导书统一为至少3轮且条件允许扩展5轮,马子昆,文档已统一,已关闭

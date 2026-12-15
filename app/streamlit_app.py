@@ -15,6 +15,7 @@ from app.data_view import (
     filter_aggregate,
     load_aggregate,
     load_query_trace,
+    repeat_options,
 )
 
 
@@ -34,14 +35,12 @@ WORKLOAD_LABELS = {
 }
 
 
-@st.cache_data
 def load_results() -> tuple[list[dict], dict]:
     rows = load_aggregate(AGGREGATE_PATH)
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     return rows, manifest
 
 
-@st.cache_data
 def load_trace(dataset_size: int, workload: str, strategy: str, repeat: int) -> list[dict]:
     return load_query_trace(
         RESULTS_ROOT,
@@ -90,6 +89,8 @@ with st.sidebar:
         default=strategies,
         format_func=lambda value: STRATEGY_LABELS.get(value, value),
     )
+    if st.button("刷新实验结果"):
+        st.rerun()
     st.divider()
     st.caption(f"正式运行数：{manifest['completed_run_count']}")
     st.caption(f"重复轮数：{manifest['repeats']}")
@@ -226,7 +227,10 @@ with trace_columns[0]:
         format_func=lambda value: STRATEGY_LABELS.get(value, value),
     )
 with trace_columns[1]:
-    trace_repeat = st.selectbox("查看轮次", [1, 2, 3])
+    trace_repeat = st.selectbox(
+        "查看轮次",
+        repeat_options(manifest),
+    )
 
 try:
     trace = pd.DataFrame(

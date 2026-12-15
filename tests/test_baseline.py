@@ -68,6 +68,8 @@ class BaselineEngineTests(unittest.TestCase):
     def test_invalid_queries_raise_clear_errors(self) -> None:
         invalid_queries = [
             {"type": "not_exists"},
+            {"type": []},
+            {"type": {}},
             {"type": "score_range", "min": 10, "max": 5},
             {"type": "id_eq", "value": -1},
             {"type": "tag_prefix", "prefix": ""},

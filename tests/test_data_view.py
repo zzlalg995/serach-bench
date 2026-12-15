@@ -10,6 +10,7 @@ from app.data_view import (
     filter_aggregate,
     load_aggregate,
     load_query_trace,
+    repeat_options,
 )
 
 
@@ -67,6 +68,12 @@ class DataViewTests(unittest.TestCase):
                 strategy="indexed",
             )
 
+    def test_repeat_options_follow_manifest(self) -> None:
+        self.assertEqual(repeat_options({"repeats": 3}), [1, 2, 3])
+        self.assertEqual(repeat_options({"repeats": 5}), [1, 2, 3, 4, 5])
+        with self.assertRaises(ValueError):
+            repeat_options({"repeats": 0})
+
 
 class StreamlitPageTests(unittest.TestCase):
     def test_page_starts_without_exception(self) -> None:
@@ -78,6 +85,7 @@ class StreamlitPageTests(unittest.TestCase):
         ).run()
         self.assertFalse(app.exception)
         self.assertGreaterEqual(len(app.selectbox), 2)
+        self.assertGreaterEqual(len(app.button), 1)
 
 
 if __name__ == "__main__":

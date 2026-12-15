@@ -62,6 +62,13 @@ def available_strategies(rows: list[dict[str, Any]]) -> list[str]:
     return [strategy for strategy in preferred if strategy in present]
 
 
+def repeat_options(manifest: dict[str, Any]) -> list[int]:
+    repeats = manifest.get("repeats")
+    if isinstance(repeats, bool) or not isinstance(repeats, int) or repeats <= 0:
+        raise ValueError("实验清单中的 repeats 必须是正整数")
+    return list(range(1, repeats + 1))
+
+
 def filter_aggregate(
     rows: list[dict[str, Any]],
     *,

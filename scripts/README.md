@@ -8,7 +8,7 @@ python scripts\run_acceptance_check.py
 
 脚本执行六项检查并写入`results/acceptance-report.json`：
 
-1. 39项自动化测试；
+1. 40项自动化测试；
 2. 固定数据重复生成哈希；
 3. 三份查询负载哈希；
 4. 三种策略在两套负载上的结果一致性；

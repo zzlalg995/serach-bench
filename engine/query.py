@@ -38,7 +38,7 @@ def validate_query(query: dict[str, Any]) -> None:
         raise QueryValidationError("查询必须是JSON对象")
 
     query_type = query.get("type")
-    if query_type not in QUERY_TYPES:
+    if not isinstance(query_type, str) or query_type not in QUERY_TYPES:
         raise QueryValidationError(f"未知查询类型: {query_type}")
 
     if query_type == "id_eq":
