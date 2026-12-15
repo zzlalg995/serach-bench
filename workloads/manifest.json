@@ -1,0 +1,45 @@
+{
+  "seed": 20261215,
+  "commands": "python workloads/generate_queries.py",
+  "query_types": [
+    "id_eq",
+    "category_eq",
+    "region_status",
+    "score_range",
+    "tag_prefix"
+  ],
+  "cold_unique": {
+    "query_count": 100,
+    "type_counts": {
+      "id_eq": 20,
+      "category_eq": 20,
+      "region_status": 20,
+      "score_range": 20,
+      "tag_prefix": 20
+    },
+    "unique_query_count": 100,
+    "repeated_occurrence_count": 0,
+    "max_occurrences_of_one_query": 1,
+    "path": "workloads/cold_unique.jsonl",
+    "sha256": "998bbb3d1e92125f553ea4d30598d031483408b47ce0cf5482e9e932442f34ba"
+  },
+  "mixed_hot": {
+    "query_count": 100,
+    "type_counts": {
+      "id_eq": 20,
+      "category_eq": 20,
+      "region_status": 20,
+      "score_range": 20,
+      "tag_prefix": 20
+    },
+    "unique_query_count": 75,
+    "repeated_occurrence_count": 25,
+    "max_occurrences_of_one_query": 4,
+    "config": {
+      "hot_pool_size_per_type": 5,
+      "repeat_ratio": 0.5
+    },
+    "path": "workloads/mixed_hot.jsonl",
+    "sha256": "f8fd44e4365432b8cb4105a643aa68b3a1ee8881229f60be8277fcc18ca0b2df"
+  }
+}

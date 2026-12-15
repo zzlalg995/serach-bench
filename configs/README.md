@@ -10,6 +10,12 @@
 - `score_min`、`score_max`：分数范围；
 - `tag_count`：标签种类数；
 - `output_path`：CSV输出位置。
+- `workload_seed`：查询负载随机种子；
+- `queries_per_type`：每类查询数量；
+- `hot_pool_size_per_type`：每类热点查询池大小；
+- `mixed_hot_ratio`：混合热点负载的热点位置比例；
+- `cold_unique_output`、`mixed_hot_output`：两套查询负载文件；
+- `workload_manifest_output`：查询负载清单文件。
 
 默认保留100条数据，用于人工核对和开发调试。需要使用1,000、10,000、
 50,000和100,000条规模时，可以修改配置，也可以使用命令行参数

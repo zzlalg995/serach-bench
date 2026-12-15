@@ -7,5 +7,12 @@
   "score_min": 0,
   "score_max": 1000,
   "tag_count": 2000,
-  "output_path": "data/records.csv"
+  "output_path": "data/records.csv",
+  "workload_seed": 20261215,
+  "queries_per_type": 20,
+  "hot_pool_size_per_type": 5,
+  "mixed_hot_ratio": 0.5,
+  "cold_unique_output": "workloads/cold_unique.jsonl",
+  "mixed_hot_output": "workloads/mixed_hot.jsonl",
+  "workload_manifest_output": "workloads/manifest.json"
 }
